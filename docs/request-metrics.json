@@ -1,0 +1,10 @@
+{
+  "predict_requests": 332,
+  "success_count": 331,
+  "client_error_count": 1,
+  "server_error_rate": 0.0,
+  "successful_request_latency_p95_ms": 18.78,
+  "model_versions": [
+    "resnet18-e8-7260e64c3542"
+  ]
+}

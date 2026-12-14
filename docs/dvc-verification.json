@@ -1,0 +1,5 @@
+{
+  "restored_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "check": "dvc push and dvc pull in a clean local DVC workspace",
+  "result": "passed"
+}

@@ -1,0 +1,22 @@
+{
+  "model_version": "resnet18-e8-7260e64c3542",
+  "onnx_sha256": "7260e64c35426d72c50f1ba2d9033907f34a7f32e4bb96009a60af1199c23d5c",
+  "source_sha256": "e55a0d46f1a717c23a9a8e87dc311ad50a496994dea2d13b2cf6a948ee981866",
+  "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "architecture": "ResNet18",
+  "opset": 17,
+  "input": [
+    "batch",
+    3,
+    128,
+    128
+  ],
+  "labels": [
+    "normal",
+    "pneumonia"
+  ],
+  "preprocessing": "gray128-imagenet-v1",
+  "threshold": 0.6831680536270142,
+  "mlflow_run_id": "6b778f14cb3f424082a1fc5b7d41b988",
+  "mlflow_registry_version": "2"
+}

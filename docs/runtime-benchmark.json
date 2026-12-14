@@ -1,0 +1,17 @@
+{
+  "system": "Windows",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "threads": 2,
+  "warmup_per_backend": 30,
+  "samples_per_backend": 300,
+  "batch_size": 1,
+  "scope": "preprocessed tensor to logits; no HTTP or image decoding",
+  "pytorch": {
+    "p50_ms": 30.51045000029262,
+    "p95_ms": 35.567594999338326
+  },
+  "onnx_runtime": {
+    "p50_ms": 8.212250000724453,
+    "p95_ms": 12.29073500035156
+  }
+}

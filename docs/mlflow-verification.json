@@ -1,0 +1,20 @@
+{
+  "registry": "chest-xray-resnet18",
+  "backend": "SQLite (local)",
+  "source_sha256_verified": true,
+  "candidate_version": "2",
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "2ac834cfad3540fa93f6489e62010251",
+      "model_version": "resnet18-e1-95bd8ccd75aa",
+      "onnx_sha256_verified": true
+    },
+    {
+      "version": "2",
+      "run_id": "6b778f14cb3f424082a1fc5b7d41b988",
+      "model_version": "resnet18-e8-7260e64c3542",
+      "onnx_sha256_verified": true
+    }
+  ]
+}

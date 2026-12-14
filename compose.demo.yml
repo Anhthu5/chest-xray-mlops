@@ -1,0 +1,15 @@
+services:
+  staging:
+    image: ${XRAY_STAGING_IMAGE:-xray-mlops:local}
+    environment:
+      XRAY_API_KEY: ${XRAY_STAGING_KEY:?set XRAY_STAGING_KEY}
+      XRAY_THREADS: "2"
+    ports:
+      - "127.0.0.1:8081:8080"
+  production:
+    image: ${XRAY_PROD_IMAGE:-xray-mlops:local}
+    environment:
+      XRAY_API_KEY: ${XRAY_PROD_KEY:?set XRAY_PROD_KEY}
+      XRAY_THREADS: "2"
+    ports:
+      - "127.0.0.1:8082:8080"

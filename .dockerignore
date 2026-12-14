@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements-serving.txt
+!src/
+!src/xray_mlops/
+!src/xray_mlops/*.py
+!release/
+!release/model.onnx
+!release/manifest.json

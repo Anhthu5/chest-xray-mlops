@@ -1,0 +1,36 @@
+{
+  "environment": "local Uvicorn processes",
+  "staging": {
+    "readyz": 200,
+    "without_key": 401,
+    "with_key": 200,
+    "model_version": "resnet18-e8-7260e64c3542"
+  },
+  "before": {
+    "readyz": 200,
+    "without_key": 401,
+    "with_key": 200,
+    "model_version": "resnet18-e1-95bd8ccd75aa"
+  },
+  "promoted": {
+    "readyz": 200,
+    "without_key": 401,
+    "with_key": 200,
+    "model_version": "resnet18-e8-7260e64c3542"
+  },
+  "restored": {
+    "readyz": 200,
+    "without_key": 401,
+    "with_key": 200,
+    "model_version": "resnet18-e1-95bd8ccd75aa"
+  },
+  "rollback_seconds": 1.597,
+  "warm_http_benchmark": {
+    "warmup": 30,
+    "requests": 300,
+    "concurrency": 1,
+    "ort_threads": 2,
+    "p50_ms": 15.555649999441812,
+    "p95_ms": 20.969250001508044
+  }
+}

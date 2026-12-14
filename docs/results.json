@@ -1,0 +1,128 @@
+{
+  "dataset_audit": {
+    "test": {
+      "official": 624,
+      "kept": 624,
+      "removed_cross_split_duplicates": 0
+    },
+    "val": {
+      "official": 524,
+      "kept": 524,
+      "removed_cross_split_duplicates": 0
+    },
+    "train": {
+      "official": 4708,
+      "kept": 4698,
+      "removed_cross_split_duplicates": 10
+    }
+  },
+  "candidates": [
+    {
+      "epochs": 1,
+      "validation": {
+        "n": 524,
+        "auroc": 0.9730172331714748,
+        "average_precision": 0.991298234661508,
+        "sensitivity": 0.8688946015424165,
+        "specificity": 0.9777777777777777,
+        "accuracy": 0.8969465648854962,
+        "confusion_matrix": [
+          [
+            132,
+            3
+          ],
+          [
+            51,
+            338
+          ]
+        ]
+      },
+      "parity_max_abs": 3.5762786865234375e-06,
+      "manifest": {
+        "model_version": "resnet18-e1-95bd8ccd75aa",
+        "onnx_sha256": "95bd8ccd75aa1dd610e6eca34d31da17200f3469c0458d2a4bf0d6df35523e87",
+        "source_sha256": "e55a0d46f1a717c23a9a8e87dc311ad50a496994dea2d13b2cf6a948ee981866",
+        "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+        "architecture": "ResNet18",
+        "opset": 17,
+        "input": [
+          "batch",
+          3,
+          128,
+          128
+        ],
+        "labels": [
+          "normal",
+          "pneumonia"
+        ],
+        "preprocessing": "gray128-imagenet-v1",
+        "threshold": 0.8820667862892151,
+        "mlflow_run_id": "2ac834cfad3540fa93f6489e62010251",
+        "mlflow_registry_version": "1"
+      }
+    },
+    {
+      "epochs": 8,
+      "validation": {
+        "n": 524,
+        "auroc": 0.9919642007045606,
+        "average_precision": 0.9974835721093595,
+        "sensitivity": 0.9640102827763496,
+        "specificity": 0.9777777777777777,
+        "accuracy": 0.9675572519083969,
+        "confusion_matrix": [
+          [
+            132,
+            3
+          ],
+          [
+            14,
+            375
+          ]
+        ]
+      },
+      "parity_max_abs": 5.7220458984375e-06,
+      "manifest": {
+        "model_version": "resnet18-e8-7260e64c3542",
+        "onnx_sha256": "7260e64c35426d72c50f1ba2d9033907f34a7f32e4bb96009a60af1199c23d5c",
+        "source_sha256": "e55a0d46f1a717c23a9a8e87dc311ad50a496994dea2d13b2cf6a948ee981866",
+        "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+        "architecture": "ResNet18",
+        "opset": 17,
+        "input": [
+          "batch",
+          3,
+          128,
+          128
+        ],
+        "labels": [
+          "normal",
+          "pneumonia"
+        ],
+        "preprocessing": "gray128-imagenet-v1",
+        "threshold": 0.6831680536270142,
+        "mlflow_run_id": "6b778f14cb3f424082a1fc5b7d41b988",
+        "mlflow_registry_version": "2"
+      }
+    }
+  ],
+  "selected_version": "resnet18-e8-7260e64c3542",
+  "test": {
+    "n": 624,
+    "auroc": 0.9724852071005917,
+    "average_precision": 0.980184406394601,
+    "sensitivity": 0.9897435897435898,
+    "specificity": 0.6837606837606838,
+    "accuracy": 0.875,
+    "confusion_matrix": [
+      [
+        160,
+        74
+      ],
+      [
+        4,
+        386
+      ]
+    ]
+  }
+}

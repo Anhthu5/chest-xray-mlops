@@ -1,0 +1,5 @@
+outs:
+- md5: 05b46931834c231683c68f40c47b2971
+  size: 75506212
+  hash: md5
+  path: pneumoniamnist_128.npz
