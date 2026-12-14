@@ -1,0 +1,29 @@
+{
+  "workflow_url": "https://github.com/Anhthu5/chest-xray-mlops/actions/runs/49299446462",
+  "tested_commit": "de6ba96ebfb9033f50a522407ac1585de7876586",
+  "linux_pytest_passed": 11,
+  "container_smoke": {
+    "readyz": 200,
+    "without_key": 401,
+    "with_key": 200
+  },
+  "non_root_runtime": true,
+  "image_inspect_size_bytes": 163794562,
+  "ghcr_image": "ghcr.io/anhthu5/chest-xray-mlops@sha256:55af8639ae0a7c23625cba62e0ea8a3c66045dbf36444c2f45c139ab6c842458",
+  "public_release_url": "https://github.com/Anhthu5/chest-xray-mlops/releases/tag/demo-de6ba96e",
+  "assets": [
+    {
+      "name": "chest-xray-linux-amd64.tar.gz",
+      "size": 163146592,
+      "url": "https://github.com/Anhthu5/chest-xray-mlops/releases/download/demo-de6ba96e/chest-xray-linux-amd64.tar.gz",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "chest-xray-linux-amd64.tar.gz.sha256",
+      "size": 96,
+      "url": "https://github.com/Anhthu5/chest-xray-mlops/releases/download/demo-de6ba96e/chest-xray-linux-amd64.tar.gz.sha256",
+      "anonymous_download_verified": true
+    }
+  ],
+  "cloud_run": "Not configured. Staging and production cloud jobs skipped."
+}

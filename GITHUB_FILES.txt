@@ -10,6 +10,7 @@ compose.demo.yml
 configs/dataset.json
 data/pneumoniamnist_128.npz.dvc
 Dockerfile
+docs/ci-verification.json
 docs/dvc-verification.json
 docs/local-verification.json
 docs/mlflow-verification.json

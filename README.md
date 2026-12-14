@@ -24,7 +24,7 @@ See [verification and practical limits](docs/verification.md) for what was execu
 | Structured request log summary | [Local monitoring](docs/request-metrics.json) |
 | DVC push and pull in a clean workspace with matching SHA-256 | [Dataset verification](docs/dvc-verification.json) |
 | MLflow registry versions and artifact checksum verification | [Registry verification](docs/mlflow-verification.json) |
-| Linux image size, Linux container smoke test, GHCR digest | GitHub Actions summary after publishing this repo |
+| Linux image size (163.8 MB), container smoke test, GHCR digest and public download | [Successful release evidence](docs/ci-verification.json) |
 | Cloud Run verification | Optional workflow, gated by the repository variables described in the [runbook](docs/runbook.md) |
 
 ## Architecture
