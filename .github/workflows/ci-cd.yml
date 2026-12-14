@@ -56,6 +56,7 @@ jobs:
     outputs:
       ghcr_ref: ${{ steps.push.outputs.ghcr_ref }}
     steps:
+      - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
           name: tested-image
@@ -82,7 +83,6 @@ jobs:
           test -n "$ref"
           echo "ghcr_ref=$ref" >> "$GITHUB_OUTPUT"
           echo "Tested image: $ref" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@v6
       - name: Publish the tested image archive for public download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
