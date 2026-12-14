@@ -32,7 +32,7 @@ jobs:
           docker run -d --name xray-ci -p 127.0.0.1:8080:8080 -e XRAY_API_KEY xray-mlops:ci
           trap 'docker logs xray-ci; docker rm -f xray-ci' EXIT
           python scripts/smoke.py http://127.0.0.1:8080
-          docker image inspect xray-mlops:ci --format 'Serving image bytes: {{.Size}}' >> "$GITHUB_STEP_SUMMARY"
+          docker image inspect xray-mlops:ci --format 'Serving image bytes: {{.Size}}' | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           XRAY_API_KEY: ephemeral-ci-demo-key
       - name: Transfer tested image to trusted publish job
@@ -51,7 +51,7 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
     outputs:
       ghcr_ref: ${{ steps.push.outputs.ghcr_ref }}
@@ -69,11 +69,31 @@ jobs:
           tag="$repo:$GITHUB_SHA"
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           docker tag xray-mlops:ci "$tag"
-          docker push "$tag"
+          for attempt in 1 2 3; do
+            if docker push "$tag"; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            sleep 3
+          done
           ref="$(docker image inspect "$tag" --format '{{range .RepoDigests}}{{println .}}{{end}}' | awk -v repo="$repo" 'index($0,repo"@sha256:")==1 {print}')"
           test -n "$ref"
           echo "ghcr_ref=$ref" >> "$GITHUB_OUTPUT"
           echo "Tested image: $ref" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v6
+      - name: Publish the tested image archive for public download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mv image.tar.gz chest-xray-linux-amd64.tar.gz
+          sha256sum chest-xray-linux-amd64.tar.gz > chest-xray-linux-amd64.tar.gz.sha256
+          release="demo-${GITHUB_SHA:0:8}"
+          gh release create "$release" --target "$GITHUB_SHA" \
+            --title "Verified CPU inference demo ($release)" \
+            --notes-file docs/release-notes.md \
+            chest-xray-linux-amd64.tar.gz chest-xray-linux-amd64.tar.gz.sha256
 
   staging:
     if: vars.ENABLE_CLOUD == 'true'

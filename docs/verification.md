@@ -20,6 +20,8 @@ The validation-selected threshold produced 74 false positives and 4 false negati
 
 HTTP latency includes preprocessing and the loopback request. Runtime latency measures only tensor-to-logits execution. Both use a synthetic grayscale image for the latency workload. Cold start, concurrent load and remote network latency require separate measurements.
 
-Docker is unavailable on this host, and WSL2 prerequisites are disabled. The Linux image build, non-root check and container HTTP smoke test are implemented in GitHub Actions. Their actual results, image size and GHCR digest become available after the first successful push workflow. Cloud Run deployment requires the user's GCP project, billing and IAM configuration documented in the runbook. Cloud checks and cloud cost have not been measured locally.
+The Linux image build, non-root check and container HTTP smoke test passed in [GitHub Actions](https://github.com/Anhthu5/chest-xray-mlops/actions/runs/49298479697). All 11 tests passed under Python 3.12 on Ubuntu. GHCR publishing passed after retrying an initial registry denial. The first tested image digest was `sha256:5f0a0ea9660499b839221eccc294c646d10f0433ebe1d07135969c06973438c3`. Each later release records its own image digest in the Actions summary.
+
+Cloud Run deployment requires the user's GCP project, billing and IAM configuration documented in the runbook. Cloud checks and cloud cost have not been measured. The pipeline skips those jobs until the environment variables are enabled.
 
 The API service and rollback processes used for verification were stopped after testing. Run the README quickstart to start a service on your machine.

@@ -2,7 +2,7 @@
 
 [![CI/CD](https://github.com/Anhthu5/chest-xray-mlops/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Anhthu5/chest-xray-mlops/actions/workflows/ci-cd.yml)
 
-[Source repository](https://github.com/Anhthu5/chest-xray-mlops) · [Workflow runs](https://github.com/Anhthu5/chest-xray-mlops/actions) · [Container package](https://github.com/Anhthu5/chest-xray-mlops/pkgs/container/chest-xray-mlops)
+[Source repository](https://github.com/Anhthu5/chest-xray-mlops) · [Workflow runs](https://github.com/Anhthu5/chest-xray-mlops/actions) · [Download tested image](https://github.com/Anhthu5/chest-xray-mlops/releases/latest)
 
 A CPU inference service for a ResNet18 classifier trained on public PneumoniaMNIST. The repo includes a trained ONNX release, reproducible training, MLflow registry lineage, DVC dataset tracking, a FastAPI service, and GitHub Actions to test and release the Linux image. The classifier is an educational demo.
 
@@ -76,6 +76,8 @@ The smoke script generates a synthetic PNG, checks readiness, confirms a 401 wit
 Failures are 401 for missing or incorrect key, 403 for a configured key without predict scope, 413 for oversized uploads, 415 for unsupported media and 422 for malformed input. The service caps the upload stream, decoded image pixels and ONNX CPU threads. The logs include the request ID, route template, status, total and inference latency, and the model version. `XRAY_STATUS_KEY` is optional and can demonstrate a scoped key denied access to prediction.
 
 ## Run with Docker
+
+Download the tested Linux amd64 image and checksum from [GitHub Releases](https://github.com/Anhthu5/chest-xray-mlops/releases/latest). Each release includes load and run instructions. To build from source instead, clone this repository and run the following commands.
 
 ```bash
 docker build -t xray-mlops:local .
